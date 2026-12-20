@@ -824,7 +824,7 @@ UNITS.push({id:'a2u5',niveau:'A2',t:'வீடும் அண்டை வீ�
   ],
   trous:[
    ['Il y ___ une fuite dans la salle de bains.','a',['est','ai','as'],'குளியலறையில் ஒரு கசிவு இருக்கிறது.','இல் யா யுன் ஃப்யுஈத் தான் லா ஸால் தெ பன்'],
-   ['Il n’y a pas ___ lumière dans l’escalier.','de',['du','des','un'],'மாடிப்படியில் விளக்கு இல்லை.','இல் நியா பா தெ ல்யுமியேர் தான் லெஸ்காலியே'],
+   ['Il n’y a pas ___ lumière dans l’escalier.','de',['du','des','un'],'மாடிப்படியில் மின்விளக்கு இல்லை.','இல் நியா பா தெ ல்யுமியேர் தான் லெஸ்காலியே'],
    ['Le chauffage ne marche pas ___ trois jours.','depuis',['il y a','avant','déjà'],'மூன்று நாட்களாக ஹீட்டர் வேலை செய்யவில்லை.','லெ ஷோஃபாஜ் நெ மார்ஷ் பா தெப்யுஈ த்ருவா ஜூர்'],
    ['Mon voisin fait du bruit ___ nuit.','la',['le','les','du'],'என் பக்கத்து வீட்டுக்காரர் இரவில் சத்தம் போடுகிறார்.','மோன் வுவாஸன் ஃபே த்யு ப்ர்யுஈ லா ந்யுஈ'],
    ['J’habite au troisième ___.','étage',['cuisine','fenêtre','porte'],'நான் மூன்றாவது மாடியில் வசிக்கிறேன்.','ஜாபித் ஓ த்ருவாஸியேம் ஏதாஜ்'],
@@ -1516,7 +1516,7 @@ function accueil(){const p=prochaine(),dn=duNiveau(E.niveau),f=dn.filter(l=>E.fa
  <section class="carte"><h1>அஸ்ஸலாமு அலைக்கும்!</h1><p>${auj?'மாஷா அல்லாஹ், இன்று படித்துவிட்டீர்கள்.':'இன்று கொஞ்ச நேரம் பிரெஞ்சு படிப்போம்.'}</p>
  ${p?`<p class="sec">இன்றைய பாடம்: ${esc(p.t)}</p>${b('lecon','பாடத்தைத் தொடங்குங்கள்','plein',p.id)}`:'<p>இந்த நிலையின் எல்லாப் பாடங்களையும் முடித்துவிட்டீர்கள். அல்ஹம்துலில்லாஹ்!</p>'}
  ${r?b('revision',`மீண்டும் பார்க்க வேண்டியவை: ${r}`):''}</section>
- <section class="carte">${arche()}<p style="text-align:center">முடித்த பாடங்கள்: <b>${f} / ${dn.length}</b></p><div class="barre"><i style="width:${f/dn.length*100}%"></i></div><p class="sec" style="text-align:center">ஒவ்வொரு பாடத்துக்கும் ஒரு விளக்கு ஒளிரும்.</p></section>`}
+ <section class="carte"><p style="text-align:center">முடித்த பாடங்கள்: <b>${f} / ${dn.length}</b></p><div class="barre"><i style="width:${f/dn.length*100}%"></i></div><p class="sec" style="text-align:center">ஒவ்வொரு பாடத்துக்கும் ஒரு விளக்கு ஒளிரும்.</p></section>`}
 function lecons(){let n=0;return niveaux()+UNITS.filter(u=>u.niveau===E.niveau).map(u=>`<section class="unite"><h2>${esc(u.t)}</h2>${u.lessons.map(l=>{n++;const f=E.faites[l.id];return `<button type="button" class="lecon${f?' faite':''}" data-a="lecon" data-v="${l.id}"><b>${f?'✓':n}</b><span>${esc(l.t)}<small>${f?`முடிந்தது · ${f}%`:l.cours?'இலக்கணப் பாடம்':l.dialogue?'உரையாடல்':l.defi?'பேச்சுப் பயிற்சி':`${l.ids.length} புதிய சொற்கள்`}</small></span></button>`}).join('')}</section>`).join('')}
 function exercice(){const r=aRevoir().length,vus=LECONS.filter(l=>E.faites[l.id]).length;
  const fait=E.defiJour===jour();
@@ -1574,7 +1574,7 @@ function vueSeance(){
   <p class="sec" style="text-align:center">கேட்டு, நீங்களும் உரக்கச் சொல்லுங்கள்.</p>
   <div class="rang">${S.i?b('prec','முந்தையது'):''}${b('suiv',S.i<l.ids.length-1?'அடுத்தது':'பயிற்சியைத் தொடங்குங்கள்','plein')}</div>`}
  if(S.phase==='fin'&&S.mode==='vitesse')return `<section class="carte apprendre"><h1>நேரம் முடிந்தது!</h1><p class="fr">${S.bons}</p><p>60 வினாடிகளில் சரியான பதில்கள்.</p><p class="sec">${S.bons>S.ancien?'மாஷா அல்லாஹ், புதிய சாதனை!':`உங்கள் சாதனை: ${E.record}`}</p>${b('vitesse60','மீண்டும் முயலுங்கள்','plein')}${b('quitter','முகப்புக்குச் செல்லுங்கள்')}</section>`;
- if(S.phase==='fin')return `<section class="carte apprendre">${arche()}<h1>${S.pct>=80?'மாஷா அல்லாஹ்!':'நல்ல முயற்சி!'}</h1><p>சரியான பதில்கள்: ${S.bons} / ${S.total}</p><p class="sec">${S.pct>=80?'மிக நன்றாகச் செய்தீர்கள்.':'தவறானவை மீள்பார்வையில் மீண்டும் வரும். கவலைப்பட வேண்டாம்.'}</p>${S.mode==='lecon'&&prochaine()?b('lecon','அடுத்த பாடம்','plein',prochaine().id):''}${b('quitter','முகப்புக்குச் செல்லுங்கள்')}</section>`;
+ if(S.phase==='fin')return `<section class="carte apprendre"><h1>${S.pct>=80?'மாஷா அல்லாஹ்!':'நல்ல முயற்சி!'}</h1><p>சரியான பதில்கள்: ${S.bons} / ${S.total}</p><p class="sec">${S.pct>=80?'மிக நன்றாகச் செய்தீர்கள்.':'தவறானவை மீள்பார்வையில் மீண்டும் வரும். கவலைப்பட வேண்டாம்.'}</p>${S.mode==='lecon'&&prochaine()?b('lecon','அடுத்த பாடம்','plein',prochaine().id):''}${b('quitter','முகப்புக்குச் செல்லுங்கள்')}</section>`;
  const q=S.q[S.i],fait=S.rep;let h=S.mode==='vitesse'?haut(S.reste,60)+`<p class="pron" style="text-align:center" id="chrono">${S.reste} வினாடிகள் · ${S.bons} சரி</p>`:haut(S.i,S.q.length);
  if(q.t==='paires'){h+=`<h2>பொருத்துங்கள்</h2><p class="sec">ஒரு பிரெஞ்சுச் சொல்லையும் அதன் பொருளையும் அழுத்துங்கள்.</p><div class="paires">${q.g.map((g,i)=>{const d=q.d[i];return `<button type="button" class="fr${q.sel===g?' choisi':''}" lang="fr" data-a="gauche" data-v="${g}" ${q.fait.includes(g)?'disabled':''}>${esc(ITEMS[g].fr)}</button><button type="button" data-a="droite" data-v="${d}" ${q.fait.includes(d)?'disabled':''}>${esc(ITEMS[d].ta)}</button>`}).join('')}</div>`;
   if(fait)h+=`<div id="suite">${b('continuer','தொடரவும்','plein')}</div>`;return h}
