@@ -1,4 +1,4 @@
-const V='fr-ta-667614f7';
+const V='fr-ta-3b941ed1';
 const BASE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('fr-ta-')&&n!==V&&n!=='fr-ta-polices'&&n!=='fr-ta-audio').map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
